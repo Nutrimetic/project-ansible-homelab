@@ -1,0 +1,41 @@
+{
+  "Dhcp4": {
+    "interfaces-config": {
+      "interfaces": [
+        "{{ netplan_lab_interface }}/{{ netplan_lab_ip }}"
+      ]
+    },
+
+    {% include 'lease-database.json.j2' %}
+    
+    "valid-lifetime": {{ kea_valid_lifetime }},
+
+    "subnet4": [
+      {% for n in kea_networks %}
+      {
+        "id": {{ n.id }},
+        "subnet": "{{ n.subnet }}",
+
+        {% if n.pools | default([]) | length > 0 %}
+        "pools": [
+          {% for pool in n.pools %}
+          {
+            "pool": "{{ pool }}"
+          }{% if not loop.last %},{% endif %}
+          {% endfor %}
+        ],
+        {% endif %}
+
+        "reservations": [
+          {% for r in n.reservations | default([]) %}
+          {
+            "hw-address": "{{ r.hw_address }}",
+            "ip-address": "{{ r.ip_address }}"
+          }{% if not loop.last %},{% endif %}
+          {% endfor %}
+        ]
+      }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
+}

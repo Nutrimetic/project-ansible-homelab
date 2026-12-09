@@ -1,0 +1,6 @@
+---
+- name: Install Kea DHCP server
+  ansible.builtin.apt:
+    name: kea-dhcp4-server
+    state: present
+    update_cache: true

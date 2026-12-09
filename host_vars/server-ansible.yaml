@@ -1,0 +1,17 @@
+---
+# Python interpreter
+ansible_python_interpreter: /home/baptiste/ansible-venv/bin/python3
+
+# SSH
+ansible_connection: local
+
+# Network - Home interface
+netplan_home_interface: eth0
+netplan_home_use_dhcp4: true
+
+# Network - Lab interface
+netplan_lab_interface: enx00e04c361f75
+netplan_lab_use_dhcp4: false
+netplan_lab_ip: 10.0.50.1
+netplan_lab_prefix_length: 24
+

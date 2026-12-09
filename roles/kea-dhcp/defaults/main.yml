@@ -1,0 +1,10 @@
+kea_valid_lifetime: 7200
+kea_networks: 
+  - id: 1
+    name: "lab"
+    subnet: "10.0.50.0/24"
+    pools:
+      - "10.0.50.201 - 10.0.50.220"
+    reservations:
+      - hw_address: "88:a2:9e:cd:5f:0d"
+        ip_address: "10.0.50.2"

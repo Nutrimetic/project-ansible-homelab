@@ -1,0 +1,68 @@
+---
+- name: Configure Kea DHCP server
+  become: true
+  block:
+    - name: Create temporary Kea configuration file
+      ansible.builtin.tempfile:
+        state: file
+        path: /etc/kea
+        prefix: kea-candidate-
+        suffix: .conf
+      register: kea_temp_file
+      changed_when: false
+
+    - name: Generate Kea configuration
+      ansible.builtin.template:
+        src: subnet.j2
+        dest: "{{ kea_temp_file.path }}"
+        owner: root
+        group: root
+        mode: '0600'
+      changed_when: false
+
+    - name: Validate Kea configuration
+      ansible.builtin.command:
+        argv:
+          - kea-dhcp4
+          - -t
+          - "{{ kea_temp_file.path }}"
+      register: kea_validation
+      changed_when: false
+      failed_when: false
+
+    - name: Display Kea validation error
+      ansible.builtin.debug:
+        msg:
+          - "Kea configuration validation failed!"
+          - "Return code: {{ kea_validation.rc }}"
+          - "stdout: {{ kea_validation.stdout }}"
+          - "stderr: {{ kea_validation.stderr }}"
+      when: kea_validation.rc != 0
+
+    - name: Stop playbook if Kea configuration is invalid
+      ansible.builtin.fail:
+        msg: "Kea configuration is invalid. Deployment aborted."
+      when: kea_validation.rc != 0
+
+    - name: Deploy validated Kea configuration
+      ansible.builtin.copy:
+        src: "{{ kea_temp_file.path }}"
+        dest: /etc/kea/kea-dhcp4.conf
+        remote_src: true
+        owner: root
+        group: root
+        mode: '0644'
+      notify: Restart Kea service
+
+    - name: Ensure Kea is enabled and started
+      ansible.builtin.service:
+        name: kea-dhcp4-server
+        enabled: true
+        state: started
+  always:
+    - name: Remove temporary Kea configuration
+      ansible.builtin.file:
+        path: "{{ kea_temp_file.path }}"
+        state: absent
+      when: kea_temp_file.path is defined
+      changed_when: false

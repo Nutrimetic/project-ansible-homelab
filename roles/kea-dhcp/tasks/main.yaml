@@ -1,0 +1,6 @@
+---
+- name: Install Kea
+  ansible.builtin.import_tasks: install.yaml
+
+- name: Configure Kea
+  ansible.builtin.import_tasks: configure.yaml

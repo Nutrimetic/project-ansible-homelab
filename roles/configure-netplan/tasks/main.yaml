@@ -1,0 +1,27 @@
+---
+- name: Configure Netplan
+  ansible.builtin.copy:
+    dest: /etc/netplan/01-netplan.yaml
+    content: |
+      network:
+        version: 2
+        ethernets:
+          {{ netplan_home_interface }}:
+            dhcp4: {{ netplan_home_use_dhcp4 | lower }}
+            optional: true
+          {{ netplan_lab_interface }}:
+            dhcp4: {{ netplan_lab_use_dhcp4 | lower }}
+            optional: true
+            addresses:
+              - {{ netplan_lab_ip }}/{{ netplan_lab_prefix_length }}
+    owner: root
+    group: root
+    mode: '0600'
+  become: true
+  notify: Apply netplan
+
+- name: Remove old Cloud-init Netplan configuration
+  ansible.builtin.file:
+    path: /etc/netplan/50-cloud-init.yaml
+    state: absent
+  become: true

@@ -1,0 +1,7 @@
+---
+- name: Install and configure DHCP server
+  hosts: server-ansible
+  become: true
+
+  roles:
+    - kea-dhcp

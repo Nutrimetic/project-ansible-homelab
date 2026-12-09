@@ -1,0 +1,75 @@
+---
+- name: Update EEPROM
+  hosts: server-ansible
+  become: true
+
+  tasks:
+  - name: Check if EEPROM update file exists
+    ansible.builtin.find:
+      paths: /boot/firmware/
+      file_type: file
+      patterns:
+        - pieeprom.upd
+    register: eeprom_directory
+    changed_when: false
+    
+  - name: Get pending EEPROM configuration
+    ansible.builtin.command:
+      cmd: rpi-eeprom-config /boot/firmware/pieeprom.upd
+    when: eeprom_directory.matched > 0
+    register: pending_configuration
+    changed_when: false
+    
+  - name: Get current EEPROM configuration
+    ansible.builtin.command:
+      cmd: rpi-eeprom-config
+    register: current_config
+    when: eeprom_directory.matched == 0
+    changed_when: false
+    
+  - name: Set reference EEPROM configuration
+    ansible.builtin.set_fact:
+      reference_config: >-
+        {{ pending_configuration.stdout if eeprom_directory.matched > 0
+           else current_config.stdout }}
+        
+  - name: Read desired EEPROM configuration
+    ansible.builtin.set_fact:
+      desired_eeprom: "{{ lookup('ansible.builtin.file', playbook_dir + '/../../files/EEPROM/boot.conf') }}"
+
+  - name: Check if EEPROM configuration differs
+    ansible.builtin.set_fact:
+      eeprom_config_changed: >-
+        {{
+          (reference_config | community.general.from_ini)
+          !=
+          (desired_eeprom | community.general.from_ini)
+        }}
+
+  - name: Copy EEPROM configuration
+    ansible.builtin.copy:
+      src: "{{ playbook_dir }}/../../files/EEPROM/boot.conf"
+      dest: /tmp/boot.conf
+      owner: root
+      group: root
+      mode: '0644'
+    when: eeprom_config_changed
+
+  - name: Apply EEPROM configuration
+    ansible.builtin.command:
+      cmd: rpi-eeprom-config --apply /tmp/boot.conf
+    register: eeprom_apply
+    when: eeprom_config_changed
+        
+  - name: delete EEPROM configuration
+    ansible.builtin.file:
+      path: /tmp/boot.conf
+      state: absent
+
+  # TODO: Prévoir un second control node indépendant pour permettre
+  # le redémarrage automatique du serveur Ansible.
+  - name: Inform that a reboot is required
+    ansible.builtin.debug:
+      msg: "EEPROM updated. A manual reboot is required."
+    when: eeprom_config_changed
+
