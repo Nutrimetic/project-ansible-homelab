@@ -1,0 +1,26 @@
+# Ansible logs
+ansible-logs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Ansible
+*.retry
+
+# Logs
+ansible-logs/
+*.log
+
+# Secrets
+*.vault
+vault-password*
+secrets/
+.env
+
+# Local files
+.DS_Store
+*.swp
+*.bak
