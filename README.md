@@ -60,3 +60,13 @@ Technical documentation and infrastructure decisions will be maintained alongsid
 
 See the `docs/` directory for detailed documentation as the project develops.tion
 
+
+## Environment
+
+| Component | Version |
+|---|---|
+| Hardware | Raspberry Pi 4 Model B Rev 1.5 |
+| Operating System | Ubuntu Server 24.04 LTS |
+| Architecture | ARM64 |
+| Ansible | To be documented |
+| Python | To be documented |
