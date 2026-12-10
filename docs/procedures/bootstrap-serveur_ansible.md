@@ -1,6 +1,6 @@
 Voici le cycle de bootstrap du/des serveurs ansible : 
 
-![image](../img/bootstrap-serveur_ansible.png)
+![image](../img/bootstrap-serveur_ansible_general.png)
 
 Phase 1 — Préparation de la carte
 Avec Raspberry Pi Imager, on prépare :
