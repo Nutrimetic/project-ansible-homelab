@@ -7,7 +7,7 @@ Phase 1 — Prepare boot media with Raspberry Pi Imager
 - Provide cloud-init configuration files(user-data, meta-data and network-config).
 
 Phase 2 — Cloud-init
-Cloud-init is only responsible for the configuration of Ansible and the recuperation of git code.
+Cloud-init is responsible for the initial system provisioning required to execute Ansible. It prepares the bootstrap account, configures SSH access, installs the required dependencies and retrieves the Ansible repository.
 
 - cloud-init executes on first boot.
 - Install Git and Ansible.
