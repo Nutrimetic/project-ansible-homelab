@@ -5,8 +5,6 @@ Voici le cycle de bootstrap du/des serveurs ansible :
 Phase 1 — Prepare boot media with Raspberry Pi Imager
 - Raspberry Pi Imager writes corresponding Ubuntu Server.
 - Provide cloud-init configuration files.
-- Configure hostname, bootstrap account and SSH key.
-- Define initial network configuration.
 
 Phase 2 — Cloud-init
 Cloud-init is only responsible for the configuration of Ansible and the recuperation of git code.
