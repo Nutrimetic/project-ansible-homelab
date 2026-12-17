@@ -70,6 +70,6 @@
   # le redémarrage automatique du serveur Ansible.
   - name: Inform that a reboot is required
     ansible.builtin.debug:
-      msg: "EEPROM updated. A manual reboot is required."
+      msg: "EEPROM updated. A reboot will be performed at the end of the bootstrap."
     when: eeprom_config_changed
 
