@@ -12,7 +12,7 @@
   ansible.builtin.import_playbook: ../dhcp/kea_dhcp.yaml
 
 - name: Bootstrap - Disable cloud init
-  ansible.builtin.import_playbook: ../network/disable-cloud-init.yaml
+  ansible.builtin.import_playbook: ../network/disable-cloud-init-networking.yaml
 
 - name: Reboot Raspberry Pi
   hosts: server-ansible
