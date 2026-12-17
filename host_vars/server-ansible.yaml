@@ -1,7 +1,4 @@
 ---
-# Python interpreter
-ansible_python_interpreter: /home/baptiste/ansible-venv/bin/python3
-
 # SSH
 ansible_connection: local
 
