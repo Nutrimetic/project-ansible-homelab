@@ -1,0 +1,28 @@
+---
+- name: Bootstrap - Configure system
+  ansible.builtin.import_playbook: ../system/update.yaml
+
+- name: Bootstrap - Configure interface
+  ansible.builtin.import_playbook: ../network/configure-netplan.yaml
+
+- name: Bootstrap - Configure EEPROM
+  ansible.builtin.import_playbook: ../EEPROM/update-eeprom.yaml
+
+- name: Bootstrap - Configure KEA DHCP
+  ansible.builtin.import_playbook: ../dhcp/kea_dhcp.yaml
+
+- name: Bootstrap - Disable cloud init
+  ansible.builtin.import_playbook: ../network/disable-cloud-init-networking.yaml
+
+- name: Reboot Raspberry Pi
+  hosts: server-ansible
+  become: true
+
+  tasks:
+    - name: Reboot Raspberry Pi
+      ansible.builtin.reboot:
+        msg: "Reboot initiated by Ansible"
+        reboot_timeout: 600
+        connect_timeout: 5
+        pre_reboot_delay: 0
+        post_reboot_delay: 10

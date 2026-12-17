@@ -5,4 +5,3 @@
 
   roles:
     - disable-cloud-init-networking
-    - configure-netplan

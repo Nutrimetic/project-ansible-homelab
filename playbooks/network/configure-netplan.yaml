@@ -1,0 +1,7 @@
+---
+- name: Configure network on server-ansible
+  hosts: server-ansible
+  become: true
+
+  roles:
+    - configure-netplan
