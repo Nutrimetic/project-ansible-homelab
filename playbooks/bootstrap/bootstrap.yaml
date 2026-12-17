@@ -1,18 +1,18 @@
 ---
 - name: Bootstrap - Configure system
-  ansible.builtin.import_playbook: ./system/update.yaml
+  ansible.builtin.import_playbook: ../system/update.yaml
 
 - name: Bootstrap - Configure interface
-  ansible.builtin.import_playbook: ./network/configure-netplan.yaml
+  ansible.builtin.import_playbook: ../network/configure-netplan.yaml
 
 - name: Bootstrap - Configure EEPROM
-  ansible.builtin.import_playbook: ./EEPROM/update-eeprom.yaml
+  ansible.builtin.import_playbook: ../EEPROM/update-eeprom.yaml
 
 - name: Bootstrap - Configure KEA DHCP
-  ansible.builtin.import_playbook: ./dhcp/kea_dhcp.yaml
+  ansible.builtin.import_playbook: ../dhcp/kea_dhcp.yaml
 
 - name: Bootstrap - Disable cloud init
-  ansible.builtin.import_playbook: ./network/disable-cloud-init.yaml
+  ansible.builtin.import_playbook: ../network/disable-cloud-init.yaml
 
 - name: Reboot Raspberry Pi
   ansible.builtin.reboot:
