@@ -15,9 +15,14 @@
   ansible.builtin.import_playbook: ../network/disable-cloud-init.yaml
 
 - name: Reboot Raspberry Pi
-  ansible.builtin.reboot:
-    msg: "Reboot initiated by Ansible"
-    reboot_timeout: 600
-    connect_timeout: 5
-    pre_reboot_delay: 0
-    post_reboot_delay: 10
+  hosts: server-ansible
+  become: true
+
+  tasks:
+    - name: Reboot Raspberry Pi
+      ansible.builtin.reboot:
+        msg: "Reboot initiated by Ansible"
+        reboot_timeout: 600
+        connect_timeout: 5
+        pre_reboot_delay: 0
+        post_reboot_delay: 10
