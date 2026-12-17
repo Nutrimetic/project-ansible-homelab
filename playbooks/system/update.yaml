@@ -1,6 +1,6 @@
 ---
 - name: Update system packages
-  hosts: linux
+  hosts: raspberry
   become: true
 
   tasks:
