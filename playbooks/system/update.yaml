@@ -1,6 +1,6 @@
 ---
 - name: Update system packages
-  hosts: raspberry
+  hosts: server-ansible
   become: true
 
   tasks:
